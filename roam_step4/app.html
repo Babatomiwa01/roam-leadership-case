@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROAM: support decision view</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --door: #1F4D3A;      /* Georgian door green: relief, the team, actions */
+    --door-soft: #DCE8E1;
+    --brass: #B8892B;     /* door brass: the hidden outcome */
+    --brass-soft: #F3E7CB;
+    --ink: #1E2326;
+    --slate: #5E676C;
+    --stone: #ECEFED;
+    --paper: #FFFFFF;
+    --line: #C9D0CC;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 112.5%; }
+  body {
+    margin: 0; background: var(--stone); color: var(--ink);
+    font-family: "Atkinson Hyperlegible", system-ui, sans-serif; line-height: 1.55;
+  }
+  a { color: var(--door); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+  .notice {
+    background: var(--ink); color: #fff; font-size: .85rem; padding: .6rem 1.25rem;
+  }
+  .notice strong { color: var(--brass-soft); }
+  header.top {
+    background: var(--door); color: #fff; padding: 1.5rem 1.25rem 1.75rem;
+  }
+  header.top p { margin: .25rem 0 0; color: var(--door-soft); max-width: 60ch; }
+  .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: .01em; }
+  .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+  main section { padding: 2.5rem 0; border-bottom: 1px solid var(--line); }
+  main section:last-of-type { border-bottom: 0; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: .35rem 0 0; max-width: 28ch; }
+  h2 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 .75rem; max-width: 34ch; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .4rem; }
+  p, li { max-width: 68ch; }
+  .muted { color: var(--slate); }
+  .small { font-size: .85rem; }
+
+  /* Decision */
+  .decision { background: var(--paper); border-left: 6px solid var(--door); padding: 1.25rem 1.5rem; }
+  .decision ol { padding-left: 1.2rem; margin: .5rem 0; }
+  .decision li { margin: .35rem 0; }
+  .owner { margin-top: 1rem; font-size: .9rem; color: var(--slate); }
+
+  /* Hidden figure */
+  .hidden-grid { display: grid; grid-template-columns: minmax(0, 20rem) 1fr; gap: 2rem; align-items: start; }
+  .waffle { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; aspect-ratio: 1; }
+  .waffle span { border-radius: 2px; background: var(--brass); transition: background-color .35s ease; }
+  .waffle span.relief { background: var(--door); }
+  .big { font-size: 4.25rem; font-weight: 700; line-height: 1; color: var(--brass); margin: 0; }
+  .big + p { margin-top: .4rem; font-size: 1.1rem; }
+  .toggle { display: inline-flex; border: 2px solid var(--door); border-radius: 999px; overflow: hidden; margin: 1rem 0; }
+  .toggle button {
+    font: inherit; font-size: .9rem; border: 0; padding: .45rem 1rem; background: var(--paper); color: var(--door); cursor: pointer;
+  }
+  .toggle button[aria-pressed="true"] { background: var(--door); color: #fff; }
+  .key { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .85rem; margin-top: .75rem; }
+  .key i { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; vertical-align: -1px; margin-right: .35rem; }
+  details.src { margin-top: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: .6rem .9rem; font-size: .85rem; }
+  details.src summary { cursor: pointer; color: var(--door); font-weight: 700; }
+  details.src dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem .9rem; margin: .6rem 0 0; }
+  details.src dt { color: var(--slate); }
+  details.src dd { margin: 0; }
+
+  /* Pair of measures */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .pair div { background: var(--paper); padding: 1rem 1.25rem; }
+  .pair b { display: block; font-size: 2.2rem; line-height: 1.1; }
+  .pair .shown b { color: var(--door); }
+  .pair .hid b { color: var(--brass); }
+
+  /* Charts */
+  .chart { width: 100%; height: auto; display: block; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+  .chart text { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; fill: var(--ink); }
+  table.data { border-collapse: collapse; width: 100%; font-size: .9rem; background: var(--paper); }
+  table.data th, table.data td { padding: .5rem .6rem; border-bottom: 1px solid var(--line); text-align: right; }
+  table.data th:first-child, table.data td:first-child { text-align: left; }
+  table.data thead th { color: var(--slate); font-weight: 400; }
+  .scroll { overflow-x: auto; }
+
+  .people { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  blockquote { margin: .75rem 0; padding: .75rem 1rem; background: var(--paper); border-left: 4px solid var(--brass); }
+
+  /* Voice route */
+  #voice { background: var(--paper); margin: 0 -1.25rem; padding: 2.5rem 1.25rem; border-bottom: 0; }
+  .sim { background: var(--brass-soft); padding: .6rem .9rem; border-radius: 6px; font-size: .9rem; max-width: 68ch; }
+  form.concern { display: grid; gap: 1rem; max-width: 36rem; margin-top: 1.25rem; }
+  label { font-weight: 700; display: block; margin-bottom: .3rem; }
+  select, textarea, input[type=text] {
+    font: inherit; width: 100%; padding: .6rem .7rem; border: 2px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink);
+  }
+  textarea { min-height: 6rem; resize: vertical; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-weight: 700; margin-bottom: .3rem; }
+  .opt { display: flex; gap: .5rem; align-items: flex-start; margin: .3rem 0; font-weight: 400; }
+  .opt input { margin-top: .35rem; }
+  .btn {
+    font: inherit; font-weight: 700; border: 0; border-radius: 6px; padding: .75rem 1.2rem; cursor: pointer;
+    background: var(--door); color: #fff; justify-self: start;
+  }
+  .btn.ghost { background: transparent; color: var(--door); border: 2px solid var(--door); padding: .45rem .8rem; font-size: .85rem; }
+  .ticket { border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; margin-top: 1rem; }
+  .ticket header { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .ref { font-weight: 700; }
+  ol.trail { list-style: none; padding: 0; margin: .75rem 0 0; }
+  ol.trail li { padding: .25rem 0 .25rem 1.4rem; position: relative; font-size: .9rem; }
+  ol.trail li::before { content: ""; position: absolute; left: .2rem; top: .7rem; width: .55rem; height: .55rem; border-radius: 50%; background: var(--line); }
+  ol.trail li.done::before { background: var(--door); }
+  .actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; }
+  .ops { margin-top: 2rem; padding: 1rem 1.1rem; background: var(--stone); border-radius: 6px; max-width: 36rem; }
+  .err { background: #FBE3DF; padding: 1rem; border-radius: 6px; }
+  footer { padding: 2rem 0 3rem; font-size: .85rem; color: var(--slate); }
+  footer p { max-width: 80ch; }
+
+  @media (max-width: 720px) {
+    html { font-size: 106.25%; }
+    .hidden-grid, .people { grid-template-columns: 1fr; }
+    .hidden-grid .waffle { max-width: 18rem; }
+    .big { font-size: 3.4rem; }
+    .pair { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .waffle span { transition: none; } }
+</style>
+</head>
+<body>
+<div class="notice" role="note">
+  <strong>ROAM is a fictitious Irish rent-payments app</strong> made for a course project. Every figure on this page is from US complaints about many payment firms (CFPB Consumer Complaint Database), <strong>not ROAM's customers</strong>.
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">ROAM · Customer Operations</div>
+    <h1>Closed on time is not the same as fixed</h1>
+    <p>Decision view for the Head of Customer Operations, prepared for the ROAM board.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="dec-h">
+    <h2 id="dec-h">The decision before the board</h2>
+    <div class="decision">
+      <p><strong>Recommendation:</strong> judge the support team mainly on whether the tenant confirms their problem is fixed, and keep 48 hours as a minimum response standard.</p>
+      <ol>
+        <li>Make <strong>tenant-confirmed resolution</strong> the main support measure.</li>
+        <li>Keep the <strong>48-hour response</strong> as a minimum standard, not the target the team is judged on.</li>
+        <li>Send every <strong>payment dispute</strong> ("I paid, the landlord says it never arrived") to a named person within 48 hours, not automated chat.</li>
+      </ol>
+      <p class="owner">This page recommends. The ROAM board approves or refuses. Evidence below; its limits are at the end.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="hid-h">
+    <h2 id="hid-h">What the speed measure hides</h2>
+    <div id="hidden" class="hidden-grid">
+      <div>
+        <div class="waffle" id="waffle" role="img" aria-label="Loading"></div>
+        <div class="key">
+          <span><i style="background:var(--brass)"></i>No relief reported</span>
+          <span><i style="background:var(--door)"></i>Relief reported</span>
+        </div>
+      </div>
+      <div>
+        <p class="big" id="hiddenPct">…</p>
+        <p>of complaints that firms <strong>answered on time</strong> were closed with <strong>no relief</strong> for the customer: of every 100, <span id="hiddenOf100">…</span> had no relief reported.</p>
+        <div class="toggle" role="group" aria-label="Which firms to include">
+          <button type="button" id="tAll" aria-pressed="true">All firms</button>
+          <button type="button" id="tEx" aria-pressed="false">Without Block, Inc.</button>
+        </div>
+        <p class="small muted" id="hiddenNote"></p>
+        <details class="src" open>
+          <summary>Where this number comes from</summary>
+          <dl id="hiddenSrc"></dl>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pair-h">
+    <h2 id="pair-h">Why the dashboard looks fine</h2>
+    <div class="pair" id="pair"></div>
+    <p class="small muted">On this page an on-time rate never appears without the outcome next to it. A target that is measured alone tends to become the goal (Goodhart, 1975), so the two are always shown together.</p>
+  </section>
+
+  <section aria-labelledby="firm-h">
+    <h2 id="firm-h">Speed cannot tell a good firm from a poor one</h2>
+    <p>The six largest firms in this segment all answer on time. What they give customers back ranges from almost nothing to almost a third.</p>
+    <div class="scroll"><svg class="chart" id="firmChart" viewBox="0 0 760 320" role="img" aria-label="Relief and on-time rates for the six largest firms"></svg></div>
+    <p class="small muted" id="firmNote"></p>
+  </section>
+
+  <section aria-labelledby="time-h">
+    <h2 id="time-h">Relief over time, with and without Block</h2>
+    <div class="scroll"><svg class="chart" id="yearChart" viewBox="0 0 760 300" role="img" aria-label="Share of closed complaints with relief, by year"></svg></div>
+    <p class="small muted" id="spikeNote"></p>
+  </section>
+
+  <section aria-labelledby="rev-h">
+    <h2 id="rev-h">Is fast the problem? The data says no</h2>
+    <p id="revText">…</p>
+    <p>That is why the recommendation keeps the 48-hour minimum and <strong>adds</strong> tenant-confirmed resolution, rather than replacing speed. Speed is not the harm. Measuring only speed is.</p>
+  </section>
+
+  <section aria-labelledby="ppl-h">
+    <h2 id="ppl-h">The people this affects</h2>
+    <div class="people">
+      <div>
+        <h3>Tenants paying rent</h3>
+        <p id="rentText">…</p>
+        <blockquote>A consumer sent rent "to my landlord, but the recipient never received the funds"; the bank denied the dispute "without resolving where the funds went."<br><span class="small muted">CFPB complaint <span id="rentId">…</span>, <span id="rentFirm">…</span>, <span id="rentResp">…</span>, answered on time.</span></blockquote>
+      </div>
+      <div>
+        <h3>Older customers</h3>
+        <p id="olderText">…</p>
+        <p>So ROAM's concern route below offers a phone call back, not only a written form.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="voice" aria-labelledby="voice-h">
+    <h2 id="voice-h">Tell us your issue isn't fixed</h2>
+    <p>For tenants and housemates. If ROAM has marked your problem as solved and it isn't, say so here. You get a reference number and can see what happens next.</p>
+    <p class="sim"><strong>Simulated:</strong> this is a working demonstration. Your concern is saved only in this browser on this device. Nothing is sent to anyone.</p>
+    <p class="small"><strong>Who sees your concern:</strong> you, and one named person in ROAM Customer Operations who owns it until you say it is fixed. <strong>Your landlord does not see it</strong> unless you choose to share it below, so you can raise a payment problem without worrying about your tenancy.</p>
+
+    <form class="concern" id="concernForm" novalidate>
+      <div>
+        <label for="ctype">What is not fixed?</label>
+        <select id="ctype" required>
+          <option value="">Choose one</option>
+          <option>My rent payment shows as sent, but my landlord says it never arrived</option>
+          <option>My share of a bill is wrong</option>
+          <option>A repair was marked done but is not</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div>
+        <label for="cdesc">What happened? <span class="muted">(optional)</span></label>
+        <textarea id="cdesc" maxlength="600" placeholder="For example: I paid €850 on 1 December. ROAM closed my ticket, but my landlord still has not received it."></textarea>
+        <p class="small muted">Please do not include bank details or passwords.</p>
+      </div>
+      <fieldset>
+        <legend>How should we contact you?</legend>
+        <label class="opt"><input type="radio" name="contact" value="In the app" checked> In the app</label>
+        <label class="opt"><input type="radio" name="contact" value="Phone call back"> A phone call back from a person</label>
+      </fieldset>
+      <label class="opt"><input type="checkbox" id="share"> Share this concern with my landlord</label>
+      <button class="btn" type="submit">Raise concern</button>
+      <p id="formMsg" class="small" role="status"></p>
+    </form>
+
+    <div id="tickets" aria-live="polite"></div>
+
+    <div class="ops">
+      <h3 style="margin-top:0">What the Customer Operations lead sees</h3>
+      <p class="small" id="opsCount"></p>
+      <p class="small muted">Counts below three are not shown, so no individual tenant can be picked out.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="lim-h">
+    <h2 id="lim-h">What this evidence cannot tell the board</h2>
+    <ul>
+      <li>Whether a problem was actually fixed. "Relief" and "explanation" are what the firm reported.</li>
+      <li>Whether the customer was satisfied. The data has no customer-confirmation field.</li>
+      <li>Whether a person or a chatbot handled the case. The named-person part rests on the CFPB's 2025 order against Block, Inc., not on this data.</li>
+      <li>Anything about Irish customers, ROAM's own 48-hour target, landlords' side of a dispute, or how support staff felt.</li>
+    </ul>
+    <p>"Answered on time" here means the firm replied through the CFPB within the CFPB's deadline. It stands in for a speed target; it is not ROAM's 48 hours.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Source: <a href="https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/">CFPB Consumer Complaint Database, narratives archive</a>, all 21 exports, downloaded 11 December 2026. The CFPB states: "All complaint data we publish is freely available for anyone to use, analyze, and build on." Every number on this page is read from <a href="outputs/summary.json">outputs/summary.json</a>, computed once from the full file by the code in the repository.</p>
+  <p>ROAM is fictitious. Contact for this demonstration: <a href="mailto:hello@roam.example">hello@roam.example</a> (an invented address).</p>
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const fmt = n => n == null ? "fewer than 3" : n.toLocaleString("en-IE");
+  const pct = n => n == null ? "not shown" : n.toFixed(1) + "%";
+  const FIRM_NAMES = {
+    "Block, Inc.": "Block (Cash App)", "Paypal Holdings, Inc": "PayPal",
+    "Early Warning Services, LLC": "Early Warning (Zelle)", "JPMORGAN CHASE & CO.": "JPMorgan Chase",
+    "Coinbase, Inc.": "Coinbase", "WELLS FARGO & COMPANY": "Wells Fargo"
+  };
+  const svgNS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, text) => {
+    const e = document.createElementNS(svgNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  };
+
+  fetch("outputs/summary.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render).catch(err => {
+      document.querySelector("main").insertAdjacentHTML("afterbegin",
+        '<p class="err">The figures could not load (outputs/summary.json). Open this page from its web address, not as a file on your computer.</p>');
+    });
+
+  function render(S) {
+    const H = S.hidden_figure, D = S.definitions;
+    // Hidden figure + waffle
+    const cells = [];
+    const waffle = $("waffle");
+    for (let i = 0; i < 100; i++) { const s = document.createElement("span"); waffle.appendChild(s); cells.push(s); }
+    function showHidden(which) {
+      const h = which === "all" ? H.all : H.excluding_block;
+      const of100 = Math.round(h.hidden_pct);
+      cells.forEach((c, i) => c.classList.toggle("relief", i >= of100));
+      $("hiddenPct").textContent = pct(h.hidden_pct);
+      $("hiddenOf100").textContent = of100;
+      waffle.setAttribute("aria-label", `${of100} of 100 squares show no relief`);
+      $("hiddenNote").textContent = which === "all"
+        ? `${fmt(h.timely_no_relief)} of ${fmt(h.timely)} complaints answered on time. Block, Inc. alone reported relief on ${fmt(H.block_only.relief)} of ${fmt(H.block_only.closed)} closed complaints, so the toggle shows the figure without it.`
+        : `${fmt(h.timely_no_relief)} of ${fmt(h.timely)} complaints answered on time, all firms except Block, Inc.`;
+      $("hiddenSrc").innerHTML = `
+        <dt>Data</dt><dd>${S.source.dataset}, ${fmt(S.source.rows_full_file)} rows, downloaded ${S.source.downloaded}</dd>
+        <dt>File</dt><dd><a href="outputs/summary.json">outputs/summary.json</a> → hidden_figure.${which === "all" ? "all" : "excluding_block"}</dd>
+        <dt>Filter</dt><dd>${H.filter}${which === "all" ? "" : " AND Company ≠ 'Block, Inc.'"}</dd>
+        <dt>Period</dt><dd>${D.period}</dd>
+        <dt>Relief means</dt><dd>${D.relief}</dd>`;
+      $("tAll").setAttribute("aria-pressed", which === "all");
+      $("tEx").setAttribute("aria-pressed", which !== "all");
+    }
+    $("tAll").onclick = () => showHidden("all");
+    $("tEx").onclick = () => showHidden("ex");
+    showHidden("all");
+
+    // Pair
+    $("pair").innerHTML = `
+      <div class="shown"><b>${pct(H.all.timely_pct)}</b>answered on time: what a speed dashboard shows</div>
+      <div class="hid"><b>${pct(H.all.relief_pct)}</b>closed with relief: what it leaves out (${pct(H.excluding_block.relief_pct)} without Block)</div>`;
+
+    // Firm chart: paired bars
+    const F = S.firms.filter(f => f.closed != null);
+    const fc = $("firmChart"); const x0 = 190, w = 440, rowH = 48, top = 36;
+    fc.appendChild(el("text", {x: x0, y: 20, "font-size": 13, fill: "#5E676C"}, "Share of closed complaints, 2013 to June 2026"));
+    [0, 25, 50, 75, 100].forEach(t => {
+      const x = x0 + w * t / 100;
+      fc.appendChild(el("line", {x1: x, x2: x, y1: top - 6, y2: top + rowH * F.length, stroke: "#E2E6E3"}));
+      fc.appendChild(el("text", {x, y: top + rowH * F.length + 18, "font-size": 12, "text-anchor": "middle", fill: "#5E676C"}, t + "%"));
+    });
+    F.forEach((f, i) => {
+      const y = top + i * rowH;
+      fc.appendChild(el("text", {x: x0 - 10, y: y + 20, "font-size": 14, "text-anchor": "end"}, FIRM_NAMES[f.Company] || f.Company));
+      fc.appendChild(el("rect", {x: x0, y: y + 4, width: w * f.timely_pct / 100, height: 14, fill: "#C9D0CC", rx: 2}));
+      fc.appendChild(el("rect", {x: x0, y: y + 20, width: Math.max(w * f.relief_pct / 100, 1.5), height: 14, fill: "#1F4D3A", rx: 2}));
+      fc.appendChild(el("text", {x: x0 + w * f.timely_pct / 100 + 6, y: y + 16, "font-size": 12, fill: "#5E676C"}, pct(f.timely_pct) + " on time"));
+      fc.appendChild(el("text", {x: x0 + Math.max(w * f.relief_pct / 100, 1.5) + 6, y: y + 32, "font-size": 12, "font-weight": 700, fill: "#1F4D3A"}, pct(f.relief_pct) + " relief"));
+    });
+    $("firmNote").textContent = `Six largest firms by closed complaints (${F.map(f => fmt(f.closed)).join(", ")}). File: outputs/summary.json → firms. Same filter and period as above, without the on-time condition.`;
+
+    // Year chart: two lines
+    const Y = S.by_year.filter(y => y.closed != null);
+    const yc = $("yearChart"); const L = 60, R = 710, T = 40, B = 250, maxV = 25;
+    const xs = i => L + (R - L) * i / (Y.length - 1), ys = v => B - (B - T) * v / maxV;
+    [0, 5, 10, 15, 20, 25].forEach(t => {
+      yc.appendChild(el("line", {x1: L, x2: R, y1: ys(t), y2: ys(t), stroke: "#E2E6E3"}));
+      yc.appendChild(el("text", {x: L - 8, y: ys(t) + 4, "font-size": 12, "text-anchor": "end", fill: "#5E676C"}, t + "%"));
+    });
+    Y.forEach((y, i) => { if (i % 2 === 0 || i === Y.length - 1)
+      yc.appendChild(el("text", {x: xs(i), y: B + 20, "font-size": 12, "text-anchor": "middle", fill: "#5E676C"}, y.yr === "2026" ? "2026*" : y.yr)); });
+    const path = key => Y.map((y, i) => (i ? "L" : "M") + xs(i).toFixed(1) + " " + ys(y[key]).toFixed(1)).join(" ");
+    yc.appendChild(el("path", {d: path("relief_pct_excl_block"), fill: "none", stroke: "#1F4D3A", "stroke-width": 2.5, "stroke-dasharray": "6 4"}));
+    yc.appendChild(el("path", {d: path("relief_pct"), fill: "none", stroke: "#1F4D3A", "stroke-width": 3}));
+    const last = Y.length - 1, i25 = Y.findIndex(y => y.yr === "2025");
+    const lg = (x, dash, label) => { yc.appendChild(el("line", {x1: x, x2: x + 28, y1: 18, y2: 18, stroke: "#1F4D3A", "stroke-width": 3, "stroke-dasharray": dash})); yc.appendChild(el("text", {x: x + 34, y: 22, "font-size": 12}, label)); };
+    lg(470, "", "All firms"); lg(570, "6 4", "Without Block");
+    if (i25 >= 0) {
+      yc.appendChild(el("circle", {cx: xs(i25), cy: ys(Y[i25].relief_pct), r: 5, fill: "#B8892B"}));
+      yc.appendChild(el("text", {x: xs(i25) - 8, y: ys(Y[i25].relief_pct) + 20, "font-size": 12, "text-anchor": "end", fill: "#1E2326"}, `2025: ${pct(Y[i25].relief_pct)}`));
+    }
+    yc.appendChild(el("text", {x: L, y: 22, "font-size": 13, fill: "#5E676C"}, "Share of closed complaints with relief, by year received"));
+    const sp = S.spike_jan_2025;
+    $("spikeNote").textContent = `*2026 is January to June. The 2025 dip comes from a surge of Block complaints: ${fmt(sp.peak_day_total)} arrived on ${sp.peak_day} alone (${fmt(sp.peak_day_block)} about Block), the day after the CFPB's consent order against Block, Inc. A single average hides this; the dashed line removes Block. File: outputs/summary.json → by_year, spike_jan_2025.`;
+
+    // Reversing test
+    const tv = S.timely_vs_not.all, tvx = S.timely_vs_not.excluding_block;
+    const on = tv.find(t => t.timely), late = tv.find(t => !t.timely);
+    const onx = tvx.find(t => t.timely), latex = tvx.find(t => !t.timely);
+    $("revText").innerHTML = `Before looking at the data, the plan named the result that would change it: if relief were no rarer when complaints are answered on time. That is what the data shows. Relief was reported on <strong>${pct(on.relief_pct)}</strong> of complaints answered on time and <strong>${pct(late.relief_pct)}</strong> of late ones (${pct(onx.relief_pct)} and ${pct(latex.relief_pct)} without Block). The late group is small: ${fmt(late.closed)} complaints.`;
+
+    // People
+    const RL = S.rent_landlord;
+    $("rentText").textContent = `${fmt(RL.narratives_matching)} money-transfer complaints describe rent, a landlord, a property manager or a roommate in the customer's own words. ${pct(RL.closed_with_explanation_pct)} of them were closed with an explanation only. (All 21 exports; file: outputs/summary.json → rent_landlord.)`;
+    $("rentId").textContent = RL.example.complaint_id;
+    $("rentFirm").textContent = RL.example.firm;
+    $("rentResp").textContent = RL.example.response.toLowerCase();
+    const O = S.older_american.find(o => o.older), N = S.older_american.find(o => !o.older);
+    $("olderText").textContent = `Complaints tagged "Older American" (${fmt(O.closed)}) came in by phone ${pct(O.phone_pct)} of the time, against ${pct(N.phone_pct)} for everyone else: about ${(O.phone_pct / N.phone_pct).toFixed(1)} times as often.`;
+  }
+
+  // Voice route (simulated, stored in this browser only)
+  const KEY = "roam-concerns-v1";
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+  const save = list => { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch { return false; } };
+  let mem = load();
+  const now = () => new Date().toLocaleString("en-IE", { dateStyle: "medium", timeStyle: "short" });
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function drawTickets() {
+    const box = $("tickets");
+    box.innerHTML = mem.length ? "<h3>Your concerns on this device</h3>" : "";
+    mem.slice().reverse().forEach(t => {
+      const d = document.createElement("article"); d.className = "ticket";
+      d.innerHTML = `<header><span class="ref">${t.ref}</span><span class="small muted">${t.contact}${t.share ? " · shared with landlord" : " · not shared with landlord"}</span></header>
+        <p style="margin:.4rem 0 0">${esc(t.type)}</p>
+        <ol class="trail">${t.trail.map(s => `<li class="${s.done ? "done" : ""}">${esc(s.text)}${s.at ? ` <span class="muted">(${s.at})</span>` : ""}</li>`).join("")}</ol>
+        ${t.status === "open" ? `<div class="actions"><button class="btn ghost" data-act="fixed" data-ref="${t.ref}">It's fixed now</button><button class="btn ghost" data-act="still" data-ref="${t.ref}">Still not fixed</button></div>` : ""}`;
+      box.appendChild(d);
+    });
+    const open = mem.filter(t => t.status === "open").length;
+    $("opsCount").textContent = open >= 3
+      ? `${open} open concerns raised by tenants, each with a named owner.`
+      : "Open concerns: fewer than 3 (count hidden).";
+  }
+
+  $("concernForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const type = $("ctype").value;
+    if (!type) { $("formMsg").textContent = "Choose what is not fixed, then raise the concern."; $("ctype").focus(); return; }
+    const ref = "ROAM-" + Date.now().toString(36).toUpperCase().slice(-6);
+    const contact = document.querySelector("input[name=contact]:checked").value;
+    const t = {
+      ref, type, contact, share: $("share").checked, status: "open",
+      desc: $("cdesc").value.slice(0, 600),
+      trail: [
+        { text: "Concern raised by you", at: now(), done: true },
+        { text: contact === "Phone call back" ? "Named person calls you back within 48 hours" : "Named person replies in the app within 48 hours", done: false },
+        { text: "Closed only when you confirm it is fixed", done: false }
+      ]
+    };
+    mem.push(t);
+    const stored = save(mem);
+    $("formMsg").textContent = `Concern raised. Your reference is ${ref}.` + (stored ? "" : " (This browser blocks storage, so it will clear when you leave the page.)");
+    e.target.reset();
+    drawTickets();
+  });
+
+  $("tickets").addEventListener("click", e => {
+    const b = e.target.closest("button[data-act]"); if (!b) return;
+    const t = mem.find(x => x.ref === b.dataset.ref); if (!t) return;
+    if (b.dataset.act === "fixed") {
+      t.status = "closed";
+      t.trail[2] = { text: "You confirmed it is fixed: closed", at: now(), done: true };
+    } else {
+      t.trail.splice(t.trail.length - 1, 0, { text: "You said it is still not fixed: passed back to your named person", at: now(), done: true });
+    }
+    save(mem); drawTickets();
+  });
+  drawTickets();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROAM: we'll ask you before we call it fixed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --door:#1F4D3A; --door-soft:#DCE8E1; --brass:#B8892B; --brass-soft:#F3E7CB; --ink:#1E2326; --slate:#5E676C; --stone:#ECEFED; --paper:#FFFFFF; --line:#C9D0CC; }
+  * { box-sizing: border-box; }
+  html { font-size: 112.5%; }
+  body { margin:0; font-family:"Atkinson Hyperlegible", system-ui, sans-serif; color:var(--ink); background:var(--stone); line-height:1.55; }
+  a { color: var(--door); text-underline-offset: 3px; }
+  :focus-visible { outline:3px solid var(--brass); outline-offset:2px; }
+  .notice { background:var(--ink); color:#fff; font-size:.85rem; padding:.6rem 1.25rem; }
+  .notice strong { color: var(--brass-soft); }
+  .wrap { max-width: 56rem; margin: 0 auto; padding: 0 1.25rem; }
+  .hero { background: var(--door); color:#fff; padding: 3rem 0 3.25rem; }
+  .brand { font-weight:700; font-size:1.1rem; color: var(--door-soft); }
+  .hero h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height:1.1; margin:.75rem 0 1rem; max-width: 18ch; }
+  .hero p { max-width: 52ch; font-size:1.1rem; color:#EEF4F0; margin:0; }
+  .stub { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.75rem; }
+  .stamp { display:inline-block; border:2px solid currentColor; border-radius:4px; padding:.15rem .6rem; font-weight:700; transform: rotate(-2deg); }
+  .stamp.old { color:#C9D0CC; text-decoration: line-through; }
+  .stamp.new { color: var(--brass-soft); transform: rotate(1.5deg); }
+  section { padding: 2.5rem 0; }
+  h2 { font-size:1.35rem; margin:0 0 1rem; }
+  ol.how { padding-left: 1.3rem; max-width: 60ch; }
+  ol.how li { margin:.5rem 0; }
+  .claims { display:grid; gap:1rem; }
+  .claim { background:var(--paper); border-left:6px solid var(--brass); padding:1rem 1.25rem; }
+  .claim b.n { display:block; font-size:2rem; line-height:1.1; color: var(--ink); }
+  .claim p { margin:.35rem 0 0; max-width:60ch; }
+  .claim .src { font-size:.8rem; color:var(--slate); margin-top:.5rem; }
+  .cta { display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1.25rem; }
+  .btn { display:inline-block; font-weight:700; text-decoration:none; border-radius:6px; padding:.8rem 1.25rem; background:var(--door); color:#fff; }
+  .btn.alt { background:transparent; color:var(--door); border:2px solid var(--door); padding:.65rem 1.1rem; }
+  footer { padding: 1.5rem 0 3rem; font-size:.85rem; color:var(--slate); }
+  footer p { max-width: 75ch; }
+  .err { background:#FBE3DF; padding:1rem; border-radius:6px; }
+</style>
+</head>
+<body>
+<div class="notice" role="note"><strong>ROAM is a fictitious Irish rent-payments app</strong> made for a course project. The figures below are US complaints about many payment firms, <strong>not ROAM's customers</strong>.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">ROAM, for tenants and housemates</div>
+    <h1>We'll ask you before we call it fixed</h1>
+    <p>When your rent shows as paid but your landlord says it never arrived, a fast reply is not enough. We are proposing that a problem only counts as solved when you say it is, and that a named person, not a chatbot, owns every payment dispute.</p>
+    <div class="stub" aria-hidden="true"><span class="stamp old">Closed</span><span class="stamp new">Fixed? You decide</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="how-h">
+    <h2 id="how-h">What would change for you</h2>
+    <ol class="how">
+      <li>You raise a problem and get a reference number straight away.</li>
+      <li>A named person in ROAM Customer Operations replies within 48 hours, in the app or by phone if you prefer.</li>
+      <li>Your case stays open until <strong>you</strong> confirm it is fixed. If it isn't, you say so and it goes back to the same person.</li>
+      <li>Your landlord sees your concern only if you choose to share it.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="why-h">
+    <h2 id="why-h">Why we're proposing it</h2>
+    <div class="claims" id="claims"><p class="claim">Loading the figures…</p></div>
+  </section>
+
+  <section aria-labelledby="act-h">
+    <h2 id="act-h">Has a problem been closed but not fixed?</h2>
+    <p>Tell us. You'll get a reference number and can follow what happens next.</p>
+    <div class="cta">
+      <a class="btn" href="app.html#voice">Tell us it isn't fixed</a>
+      <a class="btn alt" href="mailto:hello@roam.example?subject=My%20issue%20isn't%20fixed">Email us instead</a>
+    </div>
+    <p style="font-size:.85rem;color:var(--slate)">The form is a demonstration: it saves only in your browser. hello@roam.example is an invented address.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Source for all figures: <a href="https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/">CFPB Consumer Complaint Database, narratives archive</a> (US), money transfer, virtual currency or money service complaints received January 2013 to June 2026, downloaded 11 December 2026. Numbers are read from <a href="outputs/summary.json">outputs/summary.json</a>. Full evidence: <a href="app.html">decision view</a>.</p>
+</footer>
+
+<script>
+fetch("outputs/summary.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(S => {
+  const f = n => n.toLocaleString("en-IE"), p = n => n.toFixed(1) + "%";
+  const H = S.hidden_figure.all, RL = S.rent_landlord;
+  const O = S.older_american.find(o => o.older), N = S.older_american.find(o => !o.older);
+  const src = (field, filter) => `<div class="src">Source: CFPB complaints, ${S.definitions.period}. File: outputs/summary.json → ${field}. ${filter}</div>`;
+  document.getElementById("claims").innerHTML = `
+    <div class="claim"><b class="n">${Math.round(H.hidden_pct)} in 100</b>
+      <p>US money-transfer complaints that firms answered on time were closed with no relief reported for the customer (${f(H.timely_no_relief)} of ${f(H.timely)}).</p>
+      ${src("hidden_figure.all", "Answered on time, closed, response 'Closed with explanation' or 'Closed'.")}</div>
+    <div class="claim"><b class="n">${f(RL.narratives_matching)}</b>
+      <p>US money-transfer complaints describe rent, a landlord, a property manager or a roommate in the customer's own words; ${p(RL.closed_with_explanation_pct)} of them were closed with an explanation only.</p>
+      <div class="src">Source: CFPB complaints, all 21 exports (December 2011 to August 2026). File: outputs/summary.json → rent_landlord. Narrative text search for rent, landlord, property manager, roommate or housemate.</div></div>
+    <div class="claim"><b class="n">${(O.phone_pct / N.phone_pct).toFixed(1)} times</b>
+      <p>as often, complaints tagged "Older American" were made by phone (${p(O.phone_pct)} against ${p(N.phone_pct)}). That is why a phone call back is part of the plan.</p>
+      ${src("older_american", "Closed complaints, Tags contains 'Older American', Submitted via = Phone.")}</div>`;
+}).catch(() => {
+  document.getElementById("claims").innerHTML = '<p class="err">The figures could not load. Open this page from its web address, not as a file on your computer.</p>';
+});
+</script>
+</body>
+</html>
