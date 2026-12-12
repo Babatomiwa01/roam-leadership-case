@@ -19,3 +19,11 @@ Why dropped: The CFPB does not state that. I now quote its own line: "All compla
 5. "24-hour live-person service" in the Block case (10 Dec 2026)
 Plan: Describe the consent order as requiring 24-hour live-person support.
 Why dropped: Paragraph 108(a) says something narrower: service available 24 hours, with human voice at least 12 hours and human chat at least 18 hours a day. I now quote its exact words.
+
+7. Quoting narratives only up to February 2025 (12 Dec 2026)
+Plan: Take tenant quotes only from exports up to February 2025, as the revised proposal said.
+Why dropped: The narrative counts showed customer words stay at 44-69% of money-transfer complaints in every export until June 2026, and only fall to 22.5% in July 2026 and 0% in August 2026 (claim C2 in the insight register). Quotes can come from complaints up to June 2026.
+
+8. Replacing the 48-hour target (12 Dec 2026)
+Plan: Replace the 48-hour ticket-closure target with tenant-confirmed resolution (the decision as proposed).
+Why dropped: The proposal named the finding that would reverse this: relief no rarer when complaints are answered on time. The data showed it (F4: relief 9.8% on time vs 6.6% late). Speed does not harm outcomes; it hides them. The recommendation now keeps 48 hours as a minimum standard and makes tenant-confirmed resolution the main measure.
