@@ -1,0 +1,534 @@
+{
+ "notice": "ROAM is a fictitious Irish rent-payments app. All figures are US complaints about many firms from the CFPB Consumer Complaint Database, not ROAM's customers.",
+ "source": {
+  "dataset": "CFPB Consumer Complaint Database, narratives archive (21 exports)",
+  "url": "https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/",
+  "downloaded": "2026-12-11",
+  "rows_full_file": 17533918,
+  "columns": 16
+ },
+ "definitions": {
+  "segment": "Product = 'Money transfer, virtual currency, or money service' or its pre-2017 names 'Money transfers', 'Virtual currency'",
+  "period": "Date received 2013-01-01 to 2026-06-30 (later complaints still being answered)",
+  "closed": "Company response starts with 'Closed' (excludes 'In progress' and 'Untimely response')",
+  "relief": "'Closed with monetary relief' or 'Closed with non-monetary relief' (as reported by the firm)",
+  "timely": "'Timely response?' = Yes: the firm answered through the CFPB inside the CFPB's deadline. Not the same as a 48-hour ticket target."
+ },
+ "prep": {
+  "segment_rows": 195920,
+  "after_cutoff_excluded": 6567,
+  "within_cutoff": 189353,
+  "in_progress_within_cutoff": 20,
+  "untimely_response_within_cutoff": 415,
+  "closed_within_cutoff": 188918
+ },
+ "hidden_figure": {
+  "all": {
+   "closed": 188918,
+   "timely": 186115,
+   "timely_pct": 98.5,
+   "relief": 18481,
+   "relief_pct": 9.8,
+   "timely_closed": 186115,
+   "timely_no_relief": 167820,
+   "hidden_pct": 90.2
+  },
+  "excluding_block": {
+   "closed": 134428,
+   "timely": 132199,
+   "timely_pct": 98.3,
+   "relief": 18454,
+   "relief_pct": 13.7,
+   "timely_closed": 132199,
+   "timely_no_relief": 113927,
+   "hidden_pct": 86.2
+  },
+  "block_only": {
+   "closed": 54490,
+   "timely": 53916,
+   "timely_pct": 98.9,
+   "relief": 27,
+   "relief_pct": 0.0,
+   "timely_closed": 53916,
+   "timely_no_relief": 53893,
+   "hidden_pct": 100.0
+  },
+  "filter": "segment AND Date received <= 2026-06-30 AND response LIKE 'Closed%' AND Timely = Yes; share whose response is 'Closed with explanation' or 'Closed'"
+ },
+ "by_year": [
+  {
+   "yr": "2013",
+   "closed": 559,
+   "block_rows": 0,
+   "relief_pct": 22.9,
+   "timely_pct": 99.1,
+   "relief_pct_excl_block": 22.9
+  },
+  {
+   "yr": "2014",
+   "closed": 1170,
+   "block_rows": 0,
+   "relief_pct": 15.6,
+   "timely_pct": 98.0,
+   "relief_pct_excl_block": 15.6
+  },
+  {
+   "yr": "2015",
+   "closed": 1626,
+   "block_rows": 0,
+   "relief_pct": 15.2,
+   "timely_pct": 97.4,
+   "relief_pct_excl_block": 15.2
+  },
+  {
+   "yr": "2016",
+   "closed": 1574,
+   "block_rows": 0,
+   "relief_pct": 15.5,
+   "timely_pct": 96.7,
+   "relief_pct_excl_block": 15.5
+  },
+  {
+   "yr": "2017",
+   "closed": 3695,
+   "block_rows": 0,
+   "relief_pct": 14.3,
+   "timely_pct": 98.2,
+   "relief_pct_excl_block": 14.3
+  },
+  {
+   "yr": "2018",
+   "closed": 5409,
+   "block_rows": 0,
+   "relief_pct": 12.8,
+   "timely_pct": 98.7,
+   "relief_pct_excl_block": 12.8
+  },
+  {
+   "yr": "2019",
+   "closed": 5052,
+   "block_rows": 361,
+   "relief_pct": 16.2,
+   "timely_pct": 98.1,
+   "relief_pct_excl_block": 17.2
+  },
+  {
+   "yr": "2020",
+   "closed": 8282,
+   "block_rows": 1032,
+   "relief_pct": 15.4,
+   "timely_pct": 98.7,
+   "relief_pct_excl_block": 17.6
+  },
+  {
+   "yr": "2021",
+   "closed": 13869,
+   "block_rows": 865,
+   "relief_pct": 17.3,
+   "timely_pct": 97.8,
+   "relief_pct_excl_block": 18.5
+  },
+  {
+   "yr": "2022",
+   "closed": 13503,
+   "block_rows": 1085,
+   "relief_pct": 14.3,
+   "timely_pct": 98.6,
+   "relief_pct_excl_block": 15.5
+  },
+  {
+   "yr": "2023",
+   "closed": 13723,
+   "block_rows": 1597,
+   "relief_pct": 12.3,
+   "timely_pct": 98.3,
+   "relief_pct_excl_block": 13.8
+  },
+  {
+   "yr": "2024",
+   "closed": 16699,
+   "block_rows": 1926,
+   "relief_pct": 13.0,
+   "timely_pct": 98.0,
+   "relief_pct_excl_block": 14.7
+  },
+  {
+   "yr": "2025",
+   "closed": 84507,
+   "block_rows": 42569,
+   "relief_pct": 3.9,
+   "timely_pct": 98.9,
+   "relief_pct_excl_block": 7.9
+  },
+  {
+   "yr": "2026",
+   "closed": 19250,
+   "block_rows": 5055,
+   "relief_pct": 14.8,
+   "timely_pct": 98.1,
+   "relief_pct_excl_block": 20.1
+  }
+ ],
+ "spike_jan_2025": {
+  "monthly": [
+   {
+    "m": "2024-09",
+    "n": 1316,
+    "block": 135
+   },
+   {
+    "m": "2024-10",
+    "n": 1450,
+    "block": 198
+   },
+   {
+    "m": "2024-11",
+    "n": 1416,
+    "block": 162
+   },
+   {
+    "m": "2024-12",
+    "n": 1731,
+    "block": 191
+   },
+   {
+    "m": "2025-01",
+    "n": 49743,
+    "block": 30466
+   },
+   {
+    "m": "2025-02",
+    "n": 6128,
+    "block": 3397
+   },
+   {
+    "m": "2025-03",
+    "n": 3032,
+    "block": 1399
+   },
+   {
+    "m": "2025-04",
+    "n": 2504,
+    "block": 962
+   },
+   {
+    "m": "2025-05",
+    "n": 2652,
+    "block": 1025
+   },
+   {
+    "m": "2025-06",
+    "n": 2408,
+    "block": 770
+   }
+  ],
+  "peak_day": "2025-01-17",
+  "peak_day_total": 14490,
+  "peak_day_block": 12644,
+  "context": "Day after the CFPB consent order against Block, Inc. (filed 16 January 2025)"
+ },
+ "timely_vs_not": {
+  "all": [
+   {
+    "timely": true,
+    "closed": 186115,
+    "relief": 18295,
+    "relief_pct": 9.8
+   },
+   {
+    "timely": false,
+    "closed": 2803,
+    "relief": 186,
+    "relief_pct": 6.6
+   }
+  ],
+  "excluding_block": [
+   {
+    "timely": true,
+    "closed": 132199,
+    "relief_pct": 13.8
+   },
+   {
+    "timely": false,
+    "closed": 2229,
+    "relief_pct": 8.2
+   }
+  ]
+ },
+ "issues": [
+  {
+   "Issue": "Other transaction problem",
+   "closed": 70433,
+   "relief_pct": 4.4,
+   "timely_pct": 99.4
+  },
+  {
+   "Issue": "Fraud or scam",
+   "closed": 46704,
+   "relief_pct": 10.4,
+   "timely_pct": 98.3
+  },
+  {
+   "Issue": "Unauthorized transactions or other transaction problem",
+   "closed": 16675,
+   "relief_pct": 16.4,
+   "timely_pct": 98.5
+  },
+  {
+   "Issue": "Money was not available when promised",
+   "closed": 13144,
+   "relief_pct": 15.3,
+   "timely_pct": 96.0
+  },
+  {
+   "Issue": "Managing, opening, or closing your mobile wallet account",
+   "closed": 11723,
+   "relief_pct": 14.5,
+   "timely_pct": 98.8
+  },
+  {
+   "Issue": "Trouble accessing funds in your mobile or digital wallet",
+   "closed": 6885,
+   "relief_pct": 16.2,
+   "timely_pct": 97.7
+  },
+  {
+   "Issue": "Other service problem",
+   "closed": 5550,
+   "relief_pct": 10.1,
+   "timely_pct": 98.2
+  },
+  {
+   "Issue": "Confusing or missing disclosures",
+   "closed": 4403,
+   "relief_pct": 9.0,
+   "timely_pct": 98.2
+  }
+ ],
+ "older_american": [
+  {
+   "older": true,
+   "closed": 11946,
+   "relief_pct": 15.1,
+   "phone_pct": 14.6
+  },
+  {
+   "older": false,
+   "closed": 176972,
+   "relief_pct": 9.4,
+   "phone_pct": 4.0
+  }
+ ],
+ "channel": [
+  {
+   "via": "Web",
+   "closed": 175984,
+   "relief_pct": 9.6
+  },
+  {
+   "via": "Phone",
+   "closed": 8900,
+   "relief_pct": 12.0
+  },
+  {
+   "via": "Referral",
+   "closed": 3024,
+   "relief_pct": 14.0
+  },
+  {
+   "via": "Postal mail",
+   "closed": 879,
+   "relief_pct": 10.2
+  },
+  {
+   "via": "Fax",
+   "closed": 129,
+   "relief_pct": 14.7
+  },
+  {
+   "via": "Email",
+   "closed": null,
+   "relief_pct": null,
+   "suppressed": "fewer than 3 complaints"
+  }
+ ],
+ "firms": [
+  {
+   "Company": "Block, Inc.",
+   "closed": 54490,
+   "relief_pct": 0.0,
+   "timely_pct": 98.9
+  },
+  {
+   "Company": "Paypal Holdings, Inc",
+   "closed": 28846,
+   "relief_pct": 31.6,
+   "timely_pct": 99.9
+  },
+  {
+   "Company": "Early Warning Services, LLC",
+   "closed": 22362,
+   "relief_pct": 0.0,
+   "timely_pct": 100.0
+  },
+  {
+   "Company": "JPMORGAN CHASE & CO.",
+   "closed": 9139,
+   "relief_pct": 7.8,
+   "timely_pct": 100.0
+  },
+  {
+   "Company": "Coinbase, Inc.",
+   "closed": 9063,
+   "relief_pct": 18.7,
+   "timely_pct": 99.6
+  },
+  {
+   "Company": "WELLS FARGO & COMPANY",
+   "closed": 7678,
+   "relief_pct": 10.2,
+   "timely_pct": 98.6
+  }
+ ],
+ "narratives_by_export": [
+  {
+   "source_file": "CCDB_Export_1_December_2011_through_April_2018",
+   "n": 11310,
+   "with_narr": 5049,
+   "pct": 44.6
+  },
+  {
+   "source_file": "CCDB_Export_2_May_2018_through_April_2021",
+   "n": 21448,
+   "with_narr": 12184,
+   "pct": 56.8
+  },
+  {
+   "source_file": "CCDB_Export_3_May_2021_through_October_2022",
+   "n": 19731,
+   "with_narr": 11482,
+   "pct": 58.2
+  },
+  {
+   "source_file": "CCDB_Export_4_November_2022_through_August_2023",
+   "n": 11405,
+   "with_narr": 6923,
+   "pct": 60.7
+  },
+  {
+   "source_file": "CCDB_Export_5_September_2023_through_March_2024",
+   "n": 8789,
+   "with_narr": 5467,
+   "pct": 62.2
+  },
+  {
+   "source_file": "CCDB_Export_6_April_2024_through_July_2024",
+   "n": 5232,
+   "with_narr": 3105,
+   "pct": 59.3
+  },
+  {
+   "source_file": "CCDB_Export_7_August_2024_through_October_2024",
+   "n": 4323,
+   "with_narr": 2597,
+   "pct": 60.1
+  },
+  {
+   "source_file": "CCDB_Export_8_November_2024_through_December_2024",
+   "n": 3147,
+   "with_narr": 2041,
+   "pct": 64.9
+  },
+  {
+   "source_file": "CCDB_Export_9_January_2025_through_February_2025",
+   "n": 55871,
+   "with_narr": 46258,
+   "pct": 82.8
+  },
+  {
+   "source_file": "CCDB_Export_10_March_2025_through_April_2025",
+   "n": 5536,
+   "with_narr": 3790,
+   "pct": 68.5
+  },
+  {
+   "source_file": "CCDB_Export_11_May_2025_through_June_2025",
+   "n": 5060,
+   "with_narr": 3524,
+   "pct": 69.6
+  },
+  {
+   "source_file": "CCDB_Export_12_July_2025_through_August_2025",
+   "n": 5702,
+   "with_narr": 3852,
+   "pct": 67.6
+  },
+  {
+   "source_file": "CCDB_Export_13_September_2025_through_October_2025",
+   "n": 6698,
+   "with_narr": 4268,
+   "pct": 63.7
+  },
+  {
+   "source_file": "CCDB_Export_14_November_2025_through_December_2025",
+   "n": 5752,
+   "with_narr": 3171,
+   "pct": 55.1
+  },
+  {
+   "source_file": "CCDB_Export_15_January_2026_through_February_2026",
+   "n": 6244,
+   "with_narr": 2749,
+   "pct": 44.0
+  },
+  {
+   "source_file": "CCDB_Export_16_March_2026",
+   "n": 3396,
+   "with_narr": 1664,
+   "pct": 49.0
+  },
+  {
+   "source_file": "CCDB_Export_17_April_2026",
+   "n": 3457,
+   "with_narr": 1843,
+   "pct": 53.3
+  },
+  {
+   "source_file": "CCDB_Export_18_May_2026",
+   "n": 3215,
+   "with_narr": 1430,
+   "pct": 44.5
+  },
+  {
+   "source_file": "CCDB_Export_19_June_2026",
+   "n": 3037,
+   "with_narr": 1340,
+   "pct": 44.1
+  },
+  {
+   "source_file": "CCDB_Export_20_July_2026",
+   "n": 3474,
+   "with_narr": 781,
+   "pct": 22.5
+  },
+  {
+   "source_file": "CCDB_Export_21_August_2026",
+   "n": 3093,
+   "with_narr": 0,
+   "pct": 0.0
+  }
+ ],
+ "rent_landlord": {
+  "narratives_matching": 1522,
+  "landlord_mentions": 544,
+  "closed_with_explanation_pct": 86.3,
+  "landlord_payment_not_received": 108,
+  "example": {
+   "complaint_id": "21466824",
+   "date": "2026-04-22",
+   "firm": "PNC Bank N.A.",
+   "response": "Closed with explanation",
+   "timely": "Yes"
+  }
+ }
+}
