@@ -10,7 +10,8 @@ def guard(rows, nkey):
                 if k not in (nkey,) and isinstance(r[k], (int, float)): r[k] = None
             r[nkey] = None; r["suppressed"] = "fewer than 3 complaints"
     return rows
-rent = list(csv.DictReader(open(out / "rent_narratives_sample.csv")))
+RS = json.load(open(out / "rent_stats.json"))
+PK = F["peak_day"]
 S = {
  "notice": "ROAM is a fictitious Irish rent-payments app. All figures are US complaints about many firms from the CFPB Consumer Complaint Database, not ROAM's customers.",
  "source": {"dataset": "CFPB Consumer Complaint Database, narratives archive (21 exports)",
@@ -26,7 +27,7 @@ S = {
  "hidden_figure": {"all": F["F1_hidden_all"], "excluding_block": F["F1_hidden_excl_block"], "block_only": F["F1_block_only"],
    "filter": "segment AND Date received <= 2026-06-30 AND response LIKE 'Closed%' AND Timely = Yes; share whose response is 'Closed with explanation' or 'Closed'"},
  "by_year": guard(F["by_year"], "closed"),
- "spike_jan_2025": {"monthly": F["monthly_2024_2025"], "peak_day": "2025-01-17", "peak_day_total": 14490, "peak_day_block": 12644,
+ "spike_jan_2025": {"monthly": F["monthly_2024_2025"], "peak_day": PK["peak_day"], "peak_day_total": PK["total"], "peak_day_block": PK["block_n"],
    "context": "Day after the CFPB consent order against Block, Inc. (filed 16 January 2025)"},
  "timely_vs_not": {"all": F["F4_timely_vs_not"], "excluding_block": F["F4_timely_vs_not_excl_block"]},
  "issues": guard(F["F5_issue"], "closed"),
@@ -34,9 +35,9 @@ S = {
  "channel": guard(F["F6_channel"], "closed"),
  "firms": guard(F["firms"], "closed"),
  "narratives_by_export": F["narratives_by_export"],
- "rent_landlord": {"narratives_matching": 1522, "landlord_mentions": 544, "closed_with_explanation_pct": 86.3,
-   "landlord_payment_not_received": len(rent),
-   "example": {"complaint_id": "21466824", "date": "2026-04-22", "firm": "PNC Bank N.A.", "response": "Closed with explanation", "timely": "Yes"}},
+ "rent_landlord": {"narratives_matching": RS["narratives_matching"], "landlord_mentions": RS["landlord_mentions"],
+   "closed_with_explanation_pct": RS["closed_with_explanation_pct"], "landlord_payment_not_received": RS["landlord_payment_not_received"],
+   "example": dict(zip(["complaint_id", "date", "firm", "response", "timely"], RS["example"]))},
 }
 (out / "summary.json").write_text(json.dumps(S, indent=1, default=str))
 print("summary.json written,", (out/"summary.json").stat().st_size, "bytes; suppressed groups:",

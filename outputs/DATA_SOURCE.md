@@ -65,4 +65,4 @@ Full SHA-256 checksums: `outputs/sha256.txt`. Per-export counts (including "In p
 
 ## Code
 
-`code/01_load.py` (load), `code/02_prep_counts.py` (counts), `code/check_rowcount_csvmodule.py` (independent recount). Run with Python 3 and `pip install duckdb pandas`.
+`code/01_load.py` (load), `code/02_prep_counts.py` (counts), `code/03_findings.py`, `code/04_narratives.py`, `code/05_summary.py` (findings and summary), and three independent checks: `code/check_rowcount_csvmodule.py`, `code/check_hidden_figure_pandas.py`, `code/check_f6_f7_pandas.py`. Column meanings: `DATA_DICTIONARY.md`. Run with Python 3 and `pip install duckdb pandas`.

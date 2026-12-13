@@ -26,11 +26,13 @@ Both pages read every number from [`outputs/summary.json`](outputs/summary.json)
 | Path | What it holds |
 | --- | --- |
 | `HUNCH.md` | The hunch, written before any analysis and never edited |
-| `code/` | Analysis code, in the order it runs (01 to 05), plus two independent checks |
+| `code/` | Analysis code, in the order it runs (01 to 05), plus three independent checks |
 | `outputs/DATA_SOURCE.md` | Dataset record: publisher, links to all 21 files, licence line, download date, row and column counts, preparation steps |
-| `outputs/INSIGHT_REGISTER.md` | Findings, the three claims tested, the three checks, and what the data cannot tell |
+| `outputs/DATA_DICTIONARY.md` | What each of the 16 columns means and which ones the analysis uses |
+| `outputs/INSIGHT_REGISTER.md` | Findings, the three claims tested, the checks, and what the data cannot tell |
+| `outputs/CASE_BLOCK_QUOTES.md` | The published case (CFPB consent order against Block, Inc.) quoted from its primary source |
 | `outputs/summary.json` | The stored summary the pages read |
-| `outputs/prep_counts.csv`, `outputs/findings.json`, `outputs/rent_narratives_sample.csv`, `outputs/sha256.txt` | Supporting outputs |
+| `outputs/prep_counts.csv`, `outputs/findings.json`, `outputs/rent_stats.json`, `outputs/rent_narratives_sample.csv`, `outputs/sha256.txt` | Supporting outputs |
 | `ai-log/` | AI working sessions |
 | `dead-ends/` | Approaches tried and dropped |
 
@@ -48,7 +50,7 @@ The raw data (8.7 GB unzipped) is not stored here. To reproduce:
    python code/04_narratives.py data outputs
    python code/05_summary.py outputs
    ```
-4. Independent checks: `python code/check_rowcount_csvmodule.py data/csv/<file>.csv` and `python code/check_hidden_figure_pandas.py data/csv`.
+4. Independent checks: `python code/check_rowcount_csvmodule.py data/csv/<file>.csv`, `python code/check_hidden_figure_pandas.py data/csv` and `python code/check_f6_f7_pandas.py data/csv`.
 
 ## Source and licence
 

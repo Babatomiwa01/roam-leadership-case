@@ -45,6 +45,9 @@ R["by_year"] = rows(f"""SELECT yr, count(*) closed, sum(block::INT) block_rows,
 # Monthly volume around the Jan-Feb 2025 spike
 R["monthly_2024_2025"] = rows("""SELECT substr("Date received",1,7) m, count(*) n, sum(block::INT) block FROM seg
   WHERE "Date received" BETWEEN '2024-09-01' AND '2025-06-30' GROUP BY 1 ORDER BY 1""")
+# Peak single day in the January-February 2025 surge (computed, not typed)
+R["peak_day"] = rows("""SELECT "Date received" AS peak_day, count(*) AS total, sum(block::INT) AS block_n FROM seg
+  WHERE "Date received" BETWEEN '2025-01-01' AND '2025-02-28' GROUP BY 1 ORDER BY 2 DESC LIMIT 1""")[0]
 # F4 timely vs not timely (reversing-finding test)
 R["F4_timely_vs_not"] = rows(f"""SELECT timely, count(*) closed, sum(relief::INT) relief, round(100*avg(relief::INT),1) relief_pct {base} GROUP BY 1 ORDER BY 1 DESC""")
 R["F4_timely_vs_not_excl_block"] = rows(f"""SELECT timely, count(*) closed, round(100*avg(relief::INT),1) relief_pct {base} AND NOT block GROUP BY 1 ORDER BY 1 DESC""")

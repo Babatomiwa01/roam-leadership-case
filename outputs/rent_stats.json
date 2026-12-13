@@ -1,0 +1,13 @@
+{
+ "narratives_matching": 1522,
+ "landlord_mentions": 544,
+ "closed_with_explanation_pct": 86.3,
+ "landlord_payment_not_received": 108,
+ "example": [
+  "21466824",
+  "2026-04-22",
+  "PNC Bank N.A.",
+  "Closed with explanation",
+  "Yes"
+ ]
+}
