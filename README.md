@@ -31,6 +31,8 @@ Both pages read every number from [`outputs/summary.json`](outputs/summary.json)
 | `outputs/DATA_DICTIONARY.md` | What each of the 16 columns means and which ones the analysis uses |
 | `outputs/INSIGHT_REGISTER.md` | Findings, the three claims tested, the checks, and what the data cannot tell |
 | `outputs/CASE_BLOCK_QUOTES.md` | The published case (CFPB consent order against Block, Inc.) quoted from its primary source |
+| `outputs/IRISH_SOURCES.md` | Irish context: Central Bank complaint rules, rent-book rules, and an FSPO decision, quoted with locations |
+| `outputs/TEST_LOG.md` | Six tests of the live build, expected answers worked out first, plus errors found and fixed |
 | `outputs/summary.json` | The stored summary the pages read |
 | `outputs/prep_counts.csv`, `outputs/findings.json`, `outputs/rent_stats.json`, `outputs/rent_narratives_sample.csv`, `outputs/sha256.txt` | Supporting outputs |
 | `ai-log/` | AI working sessions |

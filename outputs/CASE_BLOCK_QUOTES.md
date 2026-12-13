@@ -14,6 +14,8 @@ Quotes are copied exactly from the PDF. Page numbers are the order's own "Page X
 | 24 (p. 18) | "When consumers sent Notices of Error through the App, Respondent would automatically send template communications called “macros.”" | Support agents (internal stakeholder): work shaped by templates |
 | 26 (p. 18) | "“Pushback” macros essentially told consumers there was nothing more Respondent could do and the case would be closed, even though Respondent failed to address the issue at all." | **The hunch: closed is not fixed** |
 | 27 (p. 19) | "Respondent also used bulk “inquiry” macros just to clear queues for unresolved old cases." | Metric gaming: clearing the queue as the goal |
+| 117 (p. 56) | Block "must reserve or deposit into a segregated deposit account $75 million" for redress; "Redress to Affected Consumers is not to exceed $120 million." | The cost to the firm: competitive advantage |
+| 126 (p. 61) | Block "must pay a civil money penalty of $55 million to the Bureau." | The cost to the firm: competitive advantage |
 | 108(a)(ii) (p. 45) | Live customer service "available twenty-four hours a day, with human voice communication available at least 12 hours each day, and with human chat available at least 18 hours each day." | What the regulator required instead |
 
 ## What it implies for ROAM's decision
