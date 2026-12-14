@@ -37,6 +37,19 @@ Both pages read every number from [`outputs/summary.json`](outputs/summary.json)
 | `outputs/prep_counts.csv`, `outputs/findings.json`, `outputs/rent_stats.json`, `outputs/rent_narratives_sample.csv`, `outputs/sha256.txt` | Supporting outputs |
 | `ai-log/` | AI working sessions |
 | `dead-ends/` | Approaches tried and dropped |
+| `human-traces/` | Photos of handwritten notes, 8–13 Dec 2026 |
+
+## Human traces
+
+Photos of my handwritten notes, written on 8, 10 and 11–13 December 2026.
+
+Note: the original photos were HEIC, which doesn't display on GitHub, so I converted them to PNG by taking screenshots on 14 December. The file dates show 14 December, but the dates in the file names and on each page are when the notes were written.
+
+![Notes 8 December](human-traces/notes-8-dec.png)
+
+![Notes 10 December](human-traces/notes-10-dec.png)
+
+![Notes 11–13 December](human-traces/notes-11-13-dec.png)
 
 ## Re-running the analysis
 
