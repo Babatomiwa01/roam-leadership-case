@@ -41,13 +41,13 @@ Both pages read every number from [`outputs/summary.json`](outputs/summary.json)
 
 ## Human traces
 
-Photos of my handwritten notes, written on 8, 10 and 11–13 December 2026.
+Photos of my handwritten notes, written on 8, 12–13 and 11–13 December 2026.
 
 Note: the original photos were HEIC, which doesn't display on GitHub, so I converted them to PNG by taking screenshots on 14 December. The file dates show 14 December, but the dates in the file names and on each page are when the notes were written.
 
 ![Notes 8 December](human-traces/notes-8-dec.png)
 
-![Notes 10 December](human-traces/notes-10-dec.png)
+![Notes 12–13 December](human-traces/notes-12-13-dec.png)
 
 ![Notes 11–13 December](human-traces/notes-11-13-dec.png)
 
